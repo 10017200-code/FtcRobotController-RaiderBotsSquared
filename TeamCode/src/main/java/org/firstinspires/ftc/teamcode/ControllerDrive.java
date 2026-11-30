@@ -13,6 +13,7 @@ public class ControllerDrive extends LinearOpMode
     //TODO:
     //Fix this. We set everything here to a DcMotor wile some are servos and other things.
     //That WILL take a long time.
+    //[11/30 11:11] Seems that there is no direct Servo class, as com.quallcom.robotcore.hardware.Servo is just some interfaces.
     private DcMotor flDrive, frDrive, blDrive, brDrive = null;
     private DcMotor pollenGate, nectarGate, pollenShooterGate, nectarShooterGate = null;
     private DcMotor pollenShooter, nectarShooter, rampLift, intakeLift = null;
