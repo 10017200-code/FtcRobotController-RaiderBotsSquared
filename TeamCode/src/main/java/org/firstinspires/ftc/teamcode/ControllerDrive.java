@@ -1,11 +1,15 @@
 package org.firstinspires.ftc.teamcode;
 
+import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
-//We will need Servo, so ignore this warning.
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
+import com.qualcomm.robotcore.hardware.IMU;
 import com.qualcomm.robotcore.hardware.Servo;
+
+import java.util.OptionalDouble;
+//We will need Servo, so ignore this warning.
+//import com.qualcomm.robotcore.hardware.Servo;
 
 @TeleOp(name="ControllerDrive", group="Robot")
 public class ControllerDrive extends LinearOpMode
@@ -16,10 +20,11 @@ public class ControllerDrive extends LinearOpMode
     //That WILL take a long time.
     //[11/30 11:11] Seems that there is no direct Servo class, as com.quallcom.robotcore.hardware.Servo is just some interfaces.
     private DcMotor flDrive, frDrive, blDrive, brDrive = null;
-    //private DcMotor pollenGate, nectarGate, pollenShooterGate, nectarShooterGate = null;
-    //private DcMotor pollenShooter, nectarShooter, rampLift, intakeLift = null;
-    //private DcMotor genServo1, genServo2, genMotor1, genMotor2, genMotor3, genMotor4 = null;
-    //private DcMotor rampWheelChain, intakeChain, izc1, izc2, izc3, odometerPinPointComputer = null;
+    private Servo rightIntakeLift, rightRamp, nectarGate = null;
+    private Servo pollenGate, leftRamp, leftIntakeLift = null;
+    private DcMotor intake, mag, nectarShooter, pollenShooter = null;
+    private IMU imu = null;
+    private GoBildaPinpointDriver odometerPinPointComputer = null;
 
     @Override
     public void runOpMode()
@@ -27,37 +32,30 @@ public class ControllerDrive extends LinearOpMode
         //TODO:
         //Replace deviceName with actual names
         //Make all vars
-        //EXPANSION HUB
+        //EXPANSION HUB 1
         flDrive =                   hardwareMap.get(DcMotor.class, "drive_frontleft");
         frDrive =                   hardwareMap.get(DcMotor.class, "drive_frontright");
         blDrive =                   hardwareMap.get(DcMotor.class, "drive_backleft");
         brDrive =                   hardwareMap.get(DcMotor.class, "drive_backright");
-        //pollenGate =                hardwareMap.get(DcMotor.class, "gate_pollen");
-        //nectarGate =                hardwareMap.get(DcMotor.class, "gate_nectar");
-        //rampLift =                  hardwareMap.get(DcMotor.class, "lift_ramp");
-        //intakeLift =                hardwareMap.get(DcMotor.class, "lift_intake");
-        //genServo1 =                 hardwareMap.get(DcMotor.class, "gen_servo1");
-        //genServo2 =                 hardwareMap.get(DcMotor.class, "gen_servo2");
+        pollenGate =                hardwareMap.get(Servo.class, "gate_pollen");
+        leftRamp =                  hardwareMap.get(Servo.class, "lift_leftramp");
+        leftIntakeLift =            hardwareMap.get(Servo.class, "lift_leftintake");
 
         //CONTROL HUB
-        //nectarShooterGate =         hardwareMap.get(DcMotor.class, "sgate_nectar");
-        //pollenShooterGate =         hardwareMap.get(DcMotor.class, "sgate_pollen");
-        //nectarShooter =             hardwareMap.get(DcMotor.class, "shooter_nectar");
-        //pollenShooter =             hardwareMap.get(DcMotor.class, "shooter_pollen");
-        //intakeChain =               hardwareMap.get(DcMotor.class, "chain_intake");
-        //rampWheelChain =            hardwareMap.get(DcMotor.class, "chain_rampwheel");
-        //izc1 =                      hardwareMap.get(DcMotor.class, "izc_one");
-        //odometerPinPointComputer =  hardwareMap.get(DcMotor.class, "izc_odometerpinpoint");
-        //izc2 =                      hardwareMap.get(DcMotor.class, "izc_two");
-        //izc3 =                      hardwareMap.get(DcMotor.class, "izc_three");
-        //genMotor1 =                 hardwareMap.get(DcMotor.class, "gen_motor1");
-        //genMotor2 =                 hardwareMap.get(DcMotor.class, "gen_motor2");
-        //genMotor3 =                 hardwareMap.get(DcMotor.class, "gen_motor3");
-        //genMotor4 =                 hardwareMap.get(DcMotor.class, "gen_motor4");
+        nectarGate =                hardwareMap.get(Servo.class, "gate_nectar");
+        intake =                    hardwareMap.get(DcMotor.class, "motor_intake");
+        mag =                       hardwareMap.get(DcMotor.class, "motor_mag");
+        rightRamp =                 hardwareMap.get(Servo.class, "lift_rightramp");
+        rightIntakeLift =           hardwareMap.get(Servo.class, "lift_rightintakelift");
+        nectarShooter =             hardwareMap.get(DcMotor.class, "shooter_nectar");
+        pollenShooter =             hardwareMap.get(DcMotor.class, "shooter_pollen");
+        imu =                       hardwareMap.get(IMU.class, "izc_imu");
+        odometerPinPointComputer =  hardwareMap.get(GoBildaPinpointDriver.class, "izc_odometerpinpoint");
 
         //Flip side
         flDrive.setDirection(DcMotor.Direction.REVERSE);
         blDrive.setDirection(DcMotor.Direction.REVERSE);
+        //Zero power behaviour
         flDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         frDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         blDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
