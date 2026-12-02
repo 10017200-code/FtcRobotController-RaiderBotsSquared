@@ -1,3 +1,7 @@
+// Copyright (c) 2026, Raider Bots Squared
+// Licensed under the BSD 3-Clause License.
+// FTC SDK copyright FIRST.
+
 package org.firstinspires.ftc.teamcode;
 
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
