@@ -10,8 +10,6 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.IMU;
 import com.qualcomm.robotcore.hardware.Servo;
-
-import java.util.OptionalDouble;
 //We will need Servo, so ignore this warning.
 //import com.qualcomm.robotcore.hardware.Servo;
 
@@ -59,6 +57,15 @@ public class ControllerDrive extends LinearOpMode
         //Flip side
         flDrive.setDirection(DcMotor.Direction.REVERSE);
         blDrive.setDirection(DcMotor.Direction.REVERSE);
+
+        //Direction
+        mag.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        mag.setDirection(DcMotor.Direction.FORWARD);
+        pollenGate.setDirection(Servo.Direction.REVERSE);
+        nectarGate.setDirection(Servo.Direction.REVERSE);
+        rightIntakeLift.setDirection(Servo.Direction.FORWARD);
+        leftIntakeLift.setDirection(Servo.Direction.REVERSE);
+
         //Zero power behaviour
         flDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         frDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
@@ -72,6 +79,8 @@ public class ControllerDrive extends LinearOpMode
             double x = gamepad1.left_stick_x;
             double t = -gamepad1.right_stick_x;
 
+            //Here is the gamepad1 controls for other motors.
+
             //Power vars
             double flp = (y + x + t) / Math.max(Math.abs(y) + Math.abs(x) + Math.abs(t), 1.0);
             double frp = (y - x + t) / Math.max(Math.abs(y) + Math.abs(x) + Math.abs(t), 1.0);
@@ -83,8 +92,31 @@ public class ControllerDrive extends LinearOpMode
             frDrive.setPower(frp);
             blDrive.setPower(blp);
             brDrive.setPower(brp);
+            if (gamepad1.right_trigger >= 0.5)
+            {
+                nectarGate.setPosition(0.6);
+                pollenGate.setPosition(0.6);
+            }
+            else
+            {
+                nectarGate.setPosition(0);
+                pollenGate.setPosition(0);
+            }
+
+            if (gamepad1.dpad_up)
+            {
+                //300
+                leftIntakeLift.setPosition(0.15);
+                rightIntakeLift.setPosition(0.15);
+            }
+            else if (gamepad1.dpad_down)
+            {
+                //300
+                leftIntakeLift.setPosition(0.6);
+                rightIntakeLift.setPosition(0.6);
+            }
+
+            if (gamepad1.left_bumper) {mag.setPower(0.3);} else {mag.setPower(0);}
         }
-        //TODO:
-        //Get other controls in here
     }
 }
