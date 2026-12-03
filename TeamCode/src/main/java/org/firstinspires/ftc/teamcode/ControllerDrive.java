@@ -70,7 +70,7 @@ public class ControllerDrive extends LinearOpMode
             //This declares gamepad sticks.
             double y = -gamepad1.left_stick_y;
             double x = gamepad1.left_stick_x;
-            double t = gamepad1.right_stick_x;
+            double t = -gamepad1.right_stick_x;
 
             //Power vars
             double flp = (y + x + t) / Math.max(Math.abs(y) + Math.abs(x) + Math.abs(t), 1.0);
