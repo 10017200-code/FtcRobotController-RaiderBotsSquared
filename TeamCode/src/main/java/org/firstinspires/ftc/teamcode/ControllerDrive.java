@@ -9,6 +9,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.IMU;
 import com.qualcomm.robotcore.hardware.Servo;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
@@ -62,13 +63,14 @@ public class ControllerDrive extends LinearOpMode
 
         //Direction
         mag.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        mag.setDirection(DcMotor.Direction.FORWARD);
+        mag.setDirection(DcMotor.Direction.REVERSE);
         pollenGate.setDirection(Servo.Direction.REVERSE);
         nectarGate.setDirection(Servo.Direction.REVERSE);
         rightIntakeLift.setDirection(Servo.Direction.FORWARD);
         leftIntakeLift.setDirection(Servo.Direction.REVERSE);
         intake.setDirection(DcMotor.Direction.REVERSE);
-
+        nectarShooter.setDirection(DcMotor.Direction.REVERSE);
+        pollenShooter.setDirection(DcMotor.Direction.FORWARD);
         //Zero power behaviour
         flDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         frDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
@@ -119,13 +121,36 @@ public class ControllerDrive extends LinearOpMode
                 rightIntakeLift.setPosition(0.62);
             }
 
+            if (gamepad1.dpad_left)
+            {
+                //300
+                pollenShooter.setPower(1);
+            }
+            else if (gamepad1.dpad_right)
+            {
+                //300
+                nectarShooter.setPower(1);
+            }
+
+
+            if (gamepad1.x)
+            {
+                //300
+                pollenGate.setPosition(0);
+            }
+            else if (gamepad1.b)
+            {
+                //300
+                nectarGate.setPosition(0);
+            }
+
             if (gamepad1.left_bumper) {
-                mag.setPower(0.3);
+                mag.setPower(1);
             } else {
                 mag.setPower(0);
             }
             if (gamepad1.right_bumper) {
-                intake.setPower(0.6);
+                intake.setPower(1);
             } else {
                 intake.setPower(0);
             }
