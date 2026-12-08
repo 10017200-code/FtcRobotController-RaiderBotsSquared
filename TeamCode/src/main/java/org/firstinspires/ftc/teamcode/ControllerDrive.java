@@ -8,8 +8,10 @@ import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.hardware.IMU;
 import com.qualcomm.robotcore.hardware.Servo;
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 //We will need Servo, so ignore this warning.
 //import com.qualcomm.robotcore.hardware.Servo;
 
@@ -65,6 +67,7 @@ public class ControllerDrive extends LinearOpMode
         nectarGate.setDirection(Servo.Direction.REVERSE);
         rightIntakeLift.setDirection(Servo.Direction.FORWARD);
         leftIntakeLift.setDirection(Servo.Direction.REVERSE);
+        intake.setDirection(DcMotor.Direction.REVERSE);
 
         //Zero power behaviour
         flDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
@@ -72,19 +75,19 @@ public class ControllerDrive extends LinearOpMode
         blDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         brDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         waitForStart();
+
+        if (isStopRequested()) return;
         while (opModeIsActive())
         {
             //This declares gamepad sticks.
             double y = -gamepad1.left_stick_y;
             double x = gamepad1.left_stick_x;
-            double t = -gamepad1.right_stick_x;
-
-            //Here is the gamepad1 controls for other motors.
+            double t = gamepad1.right_stick_x;
 
             //Power vars
             double flp = (y + x + t) / Math.max(Math.abs(y) + Math.abs(x) + Math.abs(t), 1.0);
-            double frp = (y - x + t) / Math.max(Math.abs(y) + Math.abs(x) + Math.abs(t), 1.0);
-            double blp = (y - x - t) / Math.max(Math.abs(y) + Math.abs(x) + Math.abs(t), 1.0);
+            double frp = (y - x - t) / Math.max(Math.abs(y) + Math.abs(x) + Math.abs(t), 1.0);
+            double blp = (y - x + t) / Math.max(Math.abs(y) + Math.abs(x) + Math.abs(t), 1.0);
             double brp = (y + x - t) / Math.max(Math.abs(y) + Math.abs(x) + Math.abs(t), 1.0);
 
             //Setting power. I seperated this so we dont have to hunt through one giant line to fix something
@@ -106,17 +109,26 @@ public class ControllerDrive extends LinearOpMode
             if (gamepad1.dpad_up)
             {
                 //300
-                leftIntakeLift.setPosition(0.15);
-                rightIntakeLift.setPosition(0.15);
+                leftIntakeLift.setPosition(0.22);
+                rightIntakeLift.setPosition(0.22);
             }
             else if (gamepad1.dpad_down)
             {
                 //300
-                leftIntakeLift.setPosition(0.6);
-                rightIntakeLift.setPosition(0.6);
+                leftIntakeLift.setPosition(0.62);
+                rightIntakeLift.setPosition(0.62);
             }
 
-            if (gamepad1.left_bumper) {mag.setPower(0.3);} else {mag.setPower(0);}
+            if (gamepad1.left_bumper) {
+                mag.setPower(0.3);
+            } else {
+                mag.setPower(0);
+            }
+            if (gamepad1.right_bumper) {
+                intake.setPower(0.6);
+            } else {
+                intake.setPower(0);
+            }
         }
     }
 }
